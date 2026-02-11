@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SN Monitoring System</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="page-index">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-barcode"></i> SN System</h2>
+        </div>
+        <nav class="sidebar-menu">
+            <ul>
+                <li class="menu-item active">
+                    <a href="index.html">
+                        <i class="fas fa-file-upload"></i>
+                        <span>Input DOC</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="monitoring.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Monitoring</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="data-management.html">
+                        <i class="fas fa-database"></i>
+                        <span>Data Management</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Admin SN</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#">
+                        <i class="fas fa-print"></i>
+                        <span>Cetak SN</span>
+                    </a>
+                </li>
+                <li class="menu-item logout">
+                    <a href="#">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <p class="username">Administrator</p>
+                    <p class="user-role">Super Admin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+            <header>
+                <div class="header-content">
+                    <div class="page-title">
+                        <h1><i class="fas fa-file-upload"></i> Input Serial Number</h1>
+                        <p class="subtitle">Pilih dokumen dan input serial number per trace</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-notification">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-count">3</span>
+                        </button>
+                        <button class="btn-help">
+                            <i class="fas fa-question-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <main>
+                <div class="card select-card">
+                    <h2><i class="fas fa-file-alt"></i> Pilih Dokumen</h2>
+                    <p class="description">Pilih dokumen dari daftar yang tersedia untuk mulai input serial number.</p>
+                    <div class="form-group">
+                        <label for="docSelect"><i class="fas fa-list"></i> Pilih DOC NO:</label>
+                        <div class="select-wrapper">
+                            <select id="docSelect">
+                                <option value="" selected disabled>-- Pilih DOC NO --</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-icon"></i>
+                        </div>
+                    </div>
+                    <div class="button-container">
+                        <button id="selectDocBtn" class="btn-primary">
+                            <i class="fas fa-check-circle"></i> Pilih Dokumen
+                        </button>
+                    </div>
+                </div>
+
+                <section id="selectedDocInfo" class="post-select-view hidden">
+                    <div class="post-select-header">
+                        <h2>Input Serial Number - <span id="displayDocNo">-</span></h2>
+                        <button id="changeDocBtn" class="btn-secondary">
+                            <i class="fas fa-arrows-rotate"></i> Ganti Dokumen
+                        </button>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-lines">
+                            <p><strong>SKU:</strong> <span id="displaySkuCode">-</span></p>
+                            <p><strong>SKU Description:</strong> <span id="displaySkuDescription">-</span></p>
+                            <p><strong>Total QTY Target:</strong> <span id="displayDocItems">0</span></p>
+                            <p><strong>Total SN Terinput:</strong> <span id="displayTotalInput">0</span></p>
+                        </div>
+                        <div class="summary-progress">
+                            <div class="progress-bar">
+                                <div id="docProgressFill" class="progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="traceGrid" class="trace-grid"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <button class="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <script src="../assets/js/script.js"></script>
+</body>
+</html>

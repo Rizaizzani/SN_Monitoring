@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SN Monitoring System - Input Serial Number</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/serial-input.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-barcode"></i> SN System</h2>
+        </div>
+        <nav class="sidebar-menu">
+            <ul>
+                <li class="menu-item">
+                    <a href="index.html">
+                        <i class="fas fa-file-upload"></i>
+                        <span>Input DOC</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="monitoring.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Monitoring</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="data-management.html">
+                        <i class="fas fa-database"></i>
+                        <span>Data Management</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Admin SN</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#">
+                        <i class="fas fa-print"></i>
+                        <span>Cetak SN</span>
+                    </a>
+                </li>
+                <li class="menu-item logout">
+                    <a href="#">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <p class="username">Operator</p>
+                    <p class="user-role">Input Serial Number</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <header>
+                <div class="header-content">
+                    <div class="page-title">
+                        <h1><i class="fas fa-keyboard"></i> Input Serial Number - <span id="doc-no">LSHASN251119001</span></h1>
+                        <p class="subtitle">Input serial number untuk dokumen yang dipilih</p>
+                        <div class="doc-info-header">
+                            <div class="info-item">
+                                <i class="fas fa-tag"></i>
+                                <div>
+                                    <span class="info-label">SKU:</span>
+                                    <span class="info-value" id="sku-code">TY-W-99-10020-0248</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-file-alt"></i>
+                                <div>
+                                    <span class="info-label">SKU Description:</span>
+                                    <span class="info-value" id="sku-desc">WL ID 10.00R20 18PR (149/146F) CB332 TT</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-bullseye"></i>
+                                <div>
+                                    <span class="info-label">Total QTY Target:</span>
+                                    <span class="info-value" id="total-target">273</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <span class="info-label">Total SN Terinput:</span>
+                                    <span class="info-value" id="total-input">5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-back" onclick="window.history.back()">
+                            <i class="fas fa-arrow-left"></i> Kembali
+                        </button>
+                        <button class="btn-refresh" id="refreshBtn">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button class="btn-help">
+                            <i class="fas fa-question-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Divider -->
+            <div class="divider">
+                <hr>
+            </div>
+
+            <!-- Trace ID Sections -->
+            <main class="trace-sections">
+                <!-- Trace items will be dynamically generated here -->
+            </main>
+
+            <!-- Footer -->
+            <footer>
+                <p>&copy; 2026 SN Monitoring System v1.0 - Input Serial Number</p>
+                <p class="timestamp">Operator: <span id="operator-name">Administrator</span> | Terakhir update: <span id="current-time"></span></p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Modal untuk input serial number -->
+    <div id="serialModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-barcode"></i> Input Serial Number</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info">
+                    <p><strong>TRACE ID:</strong> <span id="modal-trace-id">-</span></p>
+                    <p><strong>Batch:</strong> <span id="modal-batch">-</span></p>
+                    <p><strong>Progress:</strong> <span id="modal-progress">-</span></p>
+                </div>
+                <div class="form-group">
+                    <label for="serial-input"><i class="fas fa-barcode"></i> Masukkan Serial Number:</label>
+                    <input type="text" id="serial-input" placeholder="Scan atau ketik serial number" autocomplete="off" autofocus>
+                    <div class="input-hint">
+                        <i class="fas fa-info-circle"></i> Tekan Enter setelah memasukkan serial number
+                    </div>
+                </div>
+                <div class="serial-preview">
+                    <h4>Serial Number Terakhir:</h4>
+                    <div id="last-serial"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="modal-cancel">Batal</button>
+                <button class="btn-primary" id="modal-submit">
+                    <i class="fas fa-check"></i> Submit SN
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/serial-input.js"></script>
+</body>
+</html>
